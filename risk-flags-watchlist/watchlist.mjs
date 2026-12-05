@@ -2,7 +2,7 @@
 // Prints the SEC red flags for a list of tickers, from the Arkanum Data API
 // (GET /companies/{ticker}/risk-flags). Node 18+, no dependencies. Needs a Hobby or Pro key.
 //
-//   ARKANUM_KEY=ark_... node watchlist.mjs AAPL TSLA NVDA
+//   ARKANUM_KEY=your_key node watchlist.mjs AAPL TSLA NVDA
 //
 // Flags come from SEC filings only (serious 8-Ks, going-concern and late-filing notices, leadership
 // changes, finances turning to losses and more), each with a link to the filing.
@@ -11,7 +11,7 @@ const KEY = process.env.ARKANUM_KEY;
 const tickers = process.argv.slice(2).map((t) => t.toUpperCase());
 
 if (!KEY || !tickers.length) {
-  console.error("Usage: ARKANUM_KEY=ark_... node watchlist.mjs TICKER [TICKER ...]");
+  console.error("Usage: ARKANUM_KEY=your_key node watchlist.mjs TICKER [TICKER ...]");
   process.exit(1);
 }
 

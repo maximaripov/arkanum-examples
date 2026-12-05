@@ -1,21 +1,26 @@
 # Telegram alert bot
 
-Sends large insider purchases to your own Telegram chat. Python, no dependencies, Free plan.
+Sends large insider purchases to a Telegram chat. Python, no dependencies, works on the Free plan.
 
 ## Set up
-1. In Telegram, message `@BotFather`, send `/newbot`, pick a name. Copy the token it gives you.
-2. Open a chat with your new bot and send it any message (a bot cannot message you first).
+1. In Telegram, message `@BotFather`, send `/newbot` and pick a name. Copy the token it returns.
+2. Open a chat with the new bot and send it any message (a bot cannot message you first).
 3. Find your chat id: open `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser and read `message.chat.id`.
 4. Set the variables and test:
 
-```powershell
-$env:ARKANUM_KEY = "..."          # free key: arkanumdata.com/developers
-$env:TELEGRAM_BOT_TOKEN = "..."
-$env:TELEGRAM_CHAT_ID = "..."
+```bash
+export ARKANUM_KEY=your_key            # free key: arkanumdata.com/developers
+export TELEGRAM_BOT_TOKEN=your_bot_token
+export TELEGRAM_CHAT_ID=your_chat_id
 python bot.py --test
 python bot.py
 ```
 
-`MIN_VALUE` (default 500000) sets the smallest buy to send. Sent trades are remembered in `.seen.json`, so running it every hour never repeats an alert. Run the tests with `python -m unittest`.
+| Setting | Default | Meaning |
+|---|---|---|
+| `MIN_VALUE` | `500000` | Smallest purchase to send, in dollars |
+| `STATE_FILE` | `.seen.json` | Where sent trades are remembered, so a trade is never sent twice |
 
-Keep the token in an environment variable or secret store, never in code you commit.
+Run it on a schedule (cron, Task Scheduler, GitHub Actions). Tests: `python -m unittest`.
+
+Keep the token and key in environment variables or a secret store, never in code you commit.

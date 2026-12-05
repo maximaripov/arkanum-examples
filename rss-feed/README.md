@@ -1,9 +1,9 @@
 # RSS feed of insider purchases
 
-Turns recent open-market buys into an RSS file any feed reader can subscribe to. Node 18 or newer, no dependencies, Free plan.
+Turns recent open-market buys into an RSS file any feed reader can subscribe to. Node.js 18 or later, no dependencies, works on the Free plan.
 
-```powershell
-$env:ARKANUM_KEY = "..."      # free key: arkanumdata.com/developers
+```bash
+export ARKANUM_KEY=your_key      # free key: arkanumdata.com/developers
 node feed.mjs > feed.xml
 ```
 

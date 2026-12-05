@@ -1,9 +1,9 @@
 # Leaderboard report
 
-A markdown report with two tables: insiders ranked by their buying record (`/leaderboard`) and insiders adding to a stake purchase after purchase (`/accumulation`). Python, no dependencies. Needs the **Hobby or Pro** plan.
+A markdown report with two tables: insiders ranked by their buying record (`/leaderboard`) and insiders adding to a stake purchase after purchase (`/accumulation`). Python, no dependencies. Needs a Hobby or Pro key.
 
-```powershell
-$env:ARKANUM_KEY = "..."
+```bash
+export ARKANUM_KEY=your_key
 python report.py > leaderboard.md
 ```
 

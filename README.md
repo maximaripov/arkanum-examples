@@ -6,8 +6,7 @@ Small, working starter projects for the [Arkanum Data](https://arkanumdata.com) 
 |---|---|---|
 | [discord-alert-bot](discord-alert-bot/) | Posts large insider purchases to a Discord channel (Python, about 40 lines) | Free |
 | [risk-flags-watchlist](risk-flags-watchlist/) | Prints SEC red flags for a list of tickers (Node.js, no dependencies) | Hobby or Pro |
-| [ai-apps](ai-apps/) | Connects insider trading data to Claude, ChatGPT, Gemini, Grok, Claude Code or Cursor, with prompts to try | Free |
-| [mcp-prompt-cookbook](mcp-prompt-cookbook/) | Prompts for every MCP tool, with the tool each should call | Free and up |
+| [ai-apps](ai-apps/) | Connects insider trading data to Claude, ChatGPT, Gemini, Grok, Claude Code or Cursor | Free |
 | [telegram-alert-bot](telegram-alert-bot/) | Sends large insider purchases to Telegram (Python, no dependencies) | Free |
 | [slack-alert-bot](slack-alert-bot/) | Posts large insider purchases to Slack (Python, no dependencies) | Free |
 | [rss-feed](rss-feed/) | Builds an RSS feed of recent insider purchases (Node.js) | Free |

@@ -10,11 +10,10 @@ https://www.sec.gov/Archives/edgar/data/...
 ## Run it
 ```bash
 pip install -r requirements.txt
-export ARKANUM_KEY=ark_...            # free key: arkanumdata.com/developers
-export DISCORD_WEBHOOK=https://discord.com/api/webhooks/...
+export ARKANUM_KEY=your_key           # free key: arkanumdata.com/developers
+export DISCORD_WEBHOOK=your_webhook_url
 python bot.py
 ```
-On Windows PowerShell use `$env:ARKANUM_KEY = "ark_..."` instead of `export`.
 
 | Setting | Default | Meaning |
 |---|---|---|

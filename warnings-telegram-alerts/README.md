@@ -1,21 +1,24 @@
 # Red-flag alerts to Telegram
 
-Sends new SEC red flags (serious 8-Ks) for the tickers on your Arkanum watchlist to Telegram. Python, no dependencies. Needs the **Hobby or Pro** plan. Pairs with [telegram-alert-bot](../telegram-alert-bot/), which has the Telegram setup steps.
+Sends new SEC red flags (serious 8-Ks) for the tickers on your Arkanum watchlist to Telegram. Python, no dependencies. Needs a Hobby or Pro key. The [Telegram alert bot](../telegram-alert-bot/) README has the Telegram setup steps.
 
 1. Set your watchlist (replaces the old one):
 
-```powershell
-curl.exe -X PUT https://arkanumdata.com/api/v1/watchlist -H "Authorization: Bearer $env:ARKANUM_KEY" -H "Content-Type: application/json" -d '{\"tickers\":[\"AAPL\",\"NVDA\"]}'
+```bash
+curl -X PUT https://arkanumdata.com/api/v1/watchlist \
+  -H "Authorization: Bearer your_key" \
+  -H "Content-Type: application/json" \
+  -d '{"tickers": ["AAPL", "NVDA"]}'
 ```
 
 2. Run it:
 
-```powershell
-$env:ARKANUM_KEY = "..."
-$env:TELEGRAM_BOT_TOKEN = "..."
-$env:TELEGRAM_CHAT_ID = "..."
+```bash
+export ARKANUM_KEY=your_key
+export TELEGRAM_BOT_TOKEN=your_bot_token
+export TELEGRAM_CHAT_ID=your_chat_id
 python alerts.py --test
 python alerts.py
 ```
 
-The time of the last check is kept in `.since`, so each warning is sent once. Run it hourly from cron or Task Scheduler. Tests: `python -m unittest`. The `PUT /watchlist` body shape is taken from the API's reply shape (`tickers`); if the call errors, check the OpenAPI spec.
+The time of the last check is kept in `.since` (override with `STATE_FILE`), so each warning is sent once. Run it hourly from cron or Task Scheduler. Tests: `python -m unittest`.

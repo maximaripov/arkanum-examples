@@ -3,7 +3,7 @@
 Prints the red flags in each company's SEC filings for a list of tickers: serious 8-Ks, going-concern and late-filing notices, repeated leadership changes, finances turning to losses and more, each with a link to the filing. Node.js 18 or later, no dependencies. Needs a Hobby or Pro key.
 
 ```bash
-export ARKANUM_KEY=ark_...
+export ARKANUM_KEY=your_key
 node watchlist.mjs AAPL TSLA NVDA
 ```
 
