@@ -2,3 +2,10 @@
 .env
 __pycache__/
 node_modules/
+
+.seen.json
+.since
+insiders.db
+trades.csv
+feed.xml
+leaderboard.md

@@ -1,0 +1,24 @@
+# Copy this file to .github/workflows/daily-report.yml in your own repo, and report.py to its root.
+# Add a repository secret named ARKANUM_KEY (Settings > Secrets and variables > Actions).
+name: Daily insider report
+on:
+  schedule:
+    - cron: "30 23 * * 1-5"   # weekdays, 23:30 UTC (GitHub may start it late)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python report.py
+        env:
+          ARKANUM_KEY: ${{ secrets.ARKANUM_KEY }}
+      - name: Commit the report
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add reports
+          git diff --cached --quiet || git commit -m "Daily insider report"
+          git push
