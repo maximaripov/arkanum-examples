@@ -51,7 +51,8 @@ def recent_sales(days: int = 10) -> list[dict]:
 
 
 def line(n: dict) -> str:
-    return f"  {n['ticker']}: {n['seller']} ({n['relationship']}), filed {n['filed']}  {n['filing_url']}"
+    rel = n["relationship"] if isinstance(n["relationship"], str) else ", ".join(n["relationship"])
+    return f"  {n['ticker']}: {n['seller']} ({rel}), filed {n['filed']}  {n['filing_url']}"
 
 
 def main() -> None:

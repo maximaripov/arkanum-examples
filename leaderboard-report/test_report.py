@@ -2,8 +2,8 @@ import unittest
 
 import report
 
-LB = {"rank": 1, "insider": "Jane Doe", "latest_company": "ABC", "score": 91, "purchases": 12, "median_vs_sp500_12m_pct": 4.25}
-ACC = {"insider": "John Roe", "company": "XYZ", "purchases": 4, "total_usd": 2500000, "holding_growth_pct": 31.0, "last_purchase": "2026-11-01"}
+LB = {"rank": 1, "insider": {"name": "Jane Doe"}, "latest_company": {"name": "ABC"}, "score": 91, "purchases": 12, "median_vs_sp500_12m_pct": 4.25}
+ACC = {"insider": {"name": "John Roe"}, "company": {"name": "XYZ"}, "purchases": 4, "total_usd": 2500000, "holding_growth_pct": 31.0, "last_purchase": "2026-11-01"}
 
 
 class ReportTest(unittest.TestCase):

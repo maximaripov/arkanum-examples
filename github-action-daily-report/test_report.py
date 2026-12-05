@@ -14,6 +14,9 @@ class ReportTest(unittest.TestCase):
         self.assertNotIn("AAA", md)
         self.assertIn("3 open-market buys. Largest 2:", md)
 
+    def test_empty_day(self):
+        self.assertIn("No open-market buys were filed", report.report([], "2026-12-04"))
+
     def test_missing_value_counts_as_zero(self):
         self.assertIn("$0", report.report([trade("AAA", None)], "2026-12-04"))
 

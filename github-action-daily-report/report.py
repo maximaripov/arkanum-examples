@@ -30,6 +30,8 @@ def fetch_buys(since: str) -> list[dict]:
 
 
 def report(trades: list[dict], day: str, top: int = 10) -> str:
+    if not trades:
+        return f"# Insider purchases filed since {day}\n\nNo open-market buys were filed in this window (weekends and holidays have none).\n"
     ranked = sorted(trades, key=lambda t: t["transaction"]["value"] or 0, reverse=True)[:top]
     lines = [f"# Insider purchases filed since {day}", "", f"{len(trades)} open-market buys. Largest {len(ranked)}:", "",
              "| Ticker | Insider | Value | Filing |", "|---|---|---|---|"]

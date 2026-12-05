@@ -24,5 +24,11 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(len(open_), 2)  # other person, and same person in another stock
 
 
+class LineTest(unittest.TestCase):
+    def test_relationship_list_is_joined(self):
+        n = {"ticker": "ABC", "seller": "A B", "relationship": ["Officer", "Director"], "filed": "2026-12-04", "filing_url": "u"}
+        self.assertEqual(check.line(n), "  ABC: A B (Officer, Director), filed 2026-12-04  u")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -34,8 +34,9 @@ def history(**params) -> list[dict]:
             body = json.load(r)
         trades += body["data"]
         cursor = body.get("next_cursor")
-        if not cursor or len(trades) >= int(os.environ.get("MAX_TRADES", "300")):
-            return trades
+        cap = int(os.environ.get("MAX_TRADES", "300"))
+        if not cursor or len(trades) >= cap:
+            return trades[:cap]
 
 
 def price_on_or_after(series: list[tuple[str, float]], day: str):

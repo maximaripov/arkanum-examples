@@ -27,14 +27,14 @@ def pct(x) -> str:
 def leaderboard_table(rows: list[dict]) -> str:
     lines = ["| Rank | Insider | Latest company | Score | Purchases | Median 12-month return vs S&P 500 |", "|---|---|---|---|---|---|"]
     for r in rows:
-        lines.append(f"| {r['rank']} | {r['insider']} | {r['latest_company']} | {r['score']} | {r['purchases']} | {pct(r['median_vs_sp500_12m_pct'])} |")
+        lines.append(f"| {r['rank']} | {r['insider']['name']} | {r['latest_company']['name']} | {r['score']} | {r['purchases']} | {pct(r['median_vs_sp500_12m_pct'])} |")
     return "\n".join(lines)
 
 
 def accumulation_table(rows: list[dict]) -> str:
     lines = ["| Insider | Company | Purchases | Total | Holding growth | Last purchase |", "|---|---|---|---|---|---|"]
     for r in rows:
-        lines.append(f"| {r['insider']} | {r['company']} | {r['purchases']} | ${r['total_usd']:,.0f} | {pct(r['holding_growth_pct'])} | {r['last_purchase']} |")
+        lines.append(f"| {r['insider']['name']} | {r['company']['name']} | {r['purchases']} | ${r['total_usd']:,.0f} | {pct(r['holding_growth_pct'])} | {r['last_purchase']} |")
     return "\n".join(lines)
 
 
