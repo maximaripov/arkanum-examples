@@ -19,7 +19,10 @@ python bot.py
 | Setting | Default | Meaning |
 |---|---|---|
 | `MIN_VALUE` | `500000` | Smallest purchase to send, in dollars |
+| `TICKERS` | empty (all) | Only alert for these tickers, separated by spaces or commas, for example `NET PLTR KO` |
 | `STATE_FILE` | `.seen.json` | Where sent trades are remembered, so a trade is never sent twice |
+
+Each alert is one clickable line that opens the insider's page on Arkanum Data, which lists the trade and the SEC filing.
 
 Run it on a schedule (cron, Task Scheduler, GitHub Actions). Tests: `python -m unittest`.
 

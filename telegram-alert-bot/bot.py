@@ -8,6 +8,7 @@ Run it on a schedule (cron, Task Scheduler, GitHub Actions). Works on the Free p
     python bot.py            # sends new buys
 """
 import datetime as dt
+import html
 import json
 import os
 import pathlib
@@ -15,9 +16,11 @@ import sys
 import urllib.parse
 import urllib.request
 
-API = "https://arkanumdata.com/api/v1"
+SITE = "https://arkanumdata.com"
+API = f"{SITE}/api/v1"
 MIN_VALUE = int(os.environ.get("MIN_VALUE", "500000"))
 STATE = pathlib.Path(os.environ.get("STATE_FILE", ".seen.json"))
+TICKERS = {x.strip().upper() for x in os.environ.get("TICKERS", "").replace(",", " ").split()}  # empty = every ticker
 KEEP = 2000  # how many sent trades to remember
 
 
@@ -50,12 +53,13 @@ def trade_id(t: dict) -> str:
 def message(t: dict) -> str:
     role = (t["insider"]["roles"] or ["insider"])[0].replace("_", " ")
     value = t["transaction"]["value"] or 0
-    return f"{t['ticker']}: {t['insider']['name']} ({role}) bought ${value:,.0f}\n{t['filing_url']}"
+    text = html.escape(f"{t['ticker']}: {t['insider']['name']} ({role}) bought ${value:,.0f}")
+    return f'<a href="{SITE}/insider/{t["insider"]["cik"]}">{text}</a>'  # the whole line links to the insider's page on Arkanum, which lists the trade
 
 
 def send(text: str) -> None:
     token, chat = os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
-    data = urllib.parse.urlencode({"chat_id": chat, "text": text, "disable_web_page_preview": "true"}).encode()
+    data = urllib.parse.urlencode({"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"}).encode()
     urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=data, timeout=30).read()
 
 
@@ -70,7 +74,7 @@ def main() -> None:
     seen = load_seen()
     yesterday = (dt.date.today() - dt.timedelta(days=1)).isoformat()
     for t in new_buys(yesterday):
-        if (t["transaction"]["value"] or 0) >= MIN_VALUE and trade_id(t) not in seen:
+        if (t["transaction"]["value"] or 0) >= MIN_VALUE and (not TICKERS or t["ticker"].upper() in TICKERS) and trade_id(t) not in seen:
             send(message(t))
             seen.append(trade_id(t))
             STATE.write_text(json.dumps(seen[-KEEP:]))  # saved after each send, so a crash never repeats alerts
